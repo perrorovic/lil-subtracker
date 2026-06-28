@@ -1,0 +1,29 @@
+services:
+  lil-subtracker-backend:
+    build:
+      context: ./app/backend
+      dockerfile: Dockerfile
+    image: lil-subtracker-backend
+    container_name: lil-subtracker-backend
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_HOST_PORT}:3000"
+    volumes:
+      - ./data:/data
+    environment:
+      - DB_PATH=/data/subs.db
+
+  lil-subtracker-frontend:
+    build:
+      context: ./app/frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE: "${VITE_API_BASE}"
+        VITE_DEMO_MODE: "${VITE_DEMO_MODE:-false}"
+    image: lil-subtracker-frontend
+    container_name: lil-subtracker-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_HOST_PORT}:3000"
+    depends_on:
+      - lil-subtracker-backend
