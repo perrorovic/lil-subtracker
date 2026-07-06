@@ -278,8 +278,12 @@ app.add_middleware(
   allow_headers=["Content-Type"],
 )
 
-def get_db(request: Request) -> sqlite3.Connection:
-  return request.app.state.db
+def get_db():
+  conn = connect()
+  try:
+    yield conn
+  finally:
+    conn.close()
 
 def _validate_iso_date(value: str, field: str) -> str:
   try:

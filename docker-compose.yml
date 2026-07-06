@@ -12,6 +12,7 @@ services:
       - ./data:/data
     environment:
       - DB_PATH=/data/subs.db
+      - TZ=Asia/Jakarta
 
   lil-subtracker-frontend:
     build:
